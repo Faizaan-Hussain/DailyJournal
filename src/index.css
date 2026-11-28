@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: 250 248 244;
+  --surface: 255 253 250;
+  --raised: 244 239 231;
+  --ink: 42 39 35;
+  --muted: 126 117 106;
+  --accent: 128 88 62;
+  --line: 230 222 211;
+}
+
+.dark {
+  --paper: 27 25 23;
+  --surface: 37 34 31;
+  --raised: 49 45 41;
+  --ink: 239 233 224;
+  --muted: 168 158 147;
+  --accent: 210 164 124;
+  --line: 64 58 52;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-paper text-ink font-sans antialiased; }
+::selection { background: rgb(var(--accent) / .2); }
+input, textarea, select { color: inherit; }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { background: rgb(var(--line)); border-radius: 99px; }
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-surface shadow-soft; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[.97] disabled:opacity-50; }
+  .btn-primary { @apply btn bg-accent text-white hover:brightness-110 dark:text-[#241f1a]; }
+  .btn-ghost { @apply btn border border-line bg-surface text-ink hover:bg-raised; }
+  .btn-soft { @apply btn bg-raised text-accent hover:brightness-95; }
+  .btn-danger { @apply btn border border-red-300/60 bg-red-50 text-red-700 hover:bg-red-100 dark:bg-red-950/40 dark:text-red-300 dark:border-red-900; }
+  .input { @apply w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm outline-none transition placeholder:text-muted/70 focus:border-accent focus:ring-2 focus:ring-accent/15; }
+  .label { @apply mb-2 block text-xs font-semibold uppercase tracking-[.14em] text-muted; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-raised px-3 py-1 text-xs font-medium text-muted; }
+  .page-title { @apply font-serif text-3xl font-medium tracking-tight sm:text-4xl; }
+  .subtle { @apply text-sm text-muted; }
+  .divider { @apply border-t border-line; }
+}
+
+.prose-journal { white-space: pre-wrap; line-height: 1.95; }
+.prose-journal p { margin-bottom: 1.1em; }
+textarea.journal-paper { line-height: 1.95; }
+
+.fade-in-up { animation: fadeUp .5s ease-out both; }
+.stagger-1 { animation-delay: .06s }
+.stagger-2 { animation-delay: .12s }
+.stagger-3 { animation-delay: .18s }
